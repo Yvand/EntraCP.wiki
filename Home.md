@@ -35,17 +35,16 @@ Finally, AzureCP must be registered as an application in Azure Active Directory 
 Once the app is created in Azure AD, information can be entered in Central Administration > Security > AzureCP Glogal configuration > "New Azure tenant" section.
 
 # Claims supported
-Azure AD binds the property UserPrincipalName (which identifies the user) to claim type "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name_". Unfortunately this claim type is reserved by SharePoint and cannot be used.
+Azure AD binds property UserPrincipalName (which identifies the user) to claim type "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name_". Unfortunately this claim type is reserved by SharePoint and cannot be used.
 
-So the STS (which can be ACS, ADFS or any other 3rd party STS) must transform this claim type into another one.  
-By default, AzureCP assumes it will be transformed to either "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress_" or "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn_" (you should define only 1 in the SPTrust), so both are binded to property **UserPrincipalName**.  
-- **DisplayName** (of Group object) is linked to _http://schemas.microsoft.com/ws/2008/06/identity/claims/role_  
-- **DisplayName, GivenName, Surname** are used to query users  
-- **Mail, Mobile, JobTitle** are used as metadata for the permission created.  
-
-**All of this can be configured** in central admin > security > AzureCP Claims Mapping page.  
+So the STS (whatever it is ACS, ADFS or another one) must transform this claim type into another one.  
+AzureCP assumes it will be either "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress_" or "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn_" (you should define only 1 in the SPTrust), so both are binded to property **UserPrincipalName**.  
+Properties **DisplayName, GivenName, Surname** are also used to query users, and **Mail, Mobile, JobTitle** are used as metadata for the permission created.  
+For groups, property **DisplayName** is linked to _http://schemas.microsoft.com/ws/2008/06/identity/claims/role_  
 
 AzureCP can augment Azure AD users with their group membership. This is configurable and enabled by default. Groups are stored in claim type "_http://schemas.microsoft.com/ws/2008/06/identity/claims/role_", but this can be changed. However there can be only 1 claim type used for the roles, otherwise augmentation will be disabled.
+
+**All of this can be configured** in AzureCP pages added in central administration > security.
 
 # How to update AzureCP
 Run Update-SPSolution cmdlet to start a timer job that that will deploy the update. You can monitor the progression in farm solutions page in central administration.
