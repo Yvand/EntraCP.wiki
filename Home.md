@@ -29,7 +29,7 @@ At this point AzureCP is inactive and it must be associated to a SPTrustedIdenti
 	$trust.ClaimProviderName = "AzureCP"
 	$trust.Update()
 
-Finally, AzureCP must be registered as an application in Azure Active Directory to be able to query it, with permission "Read directory data".
+Finally, AzureCP must be registered as an application in Azure Active Directory to be able to query it, with permission "Read directory data".  
 [This article](https://github.com/AzureADSamples/ConsoleApp-GraphAPI-DotNet) explains how to register the app (start from Step 3).
 
 Once the app is created in Azure AD, information can be entered in Central Administration > Security > AzureCP Glogal configuration > "New Azure tenant" section.
@@ -37,7 +37,7 @@ Once the app is created in Azure AD, information can be entered in Central Admin
 # Claims supported
 Azure AD binds the property UserPrincipalName (which identifies the user) to claim type "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name_". Unfortunately this claim type is reserved by SharePoint and cannot be used.
 
-So the STS (which can be ACS, ADFS or any other 3rd party STS) must transform this claim type into another one.
+So the STS (which can be ACS, ADFS or any other 3rd party STS) must transform this claim type into another one.  
 By default, AzureCP assumes it will be transformed to either "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress_" or "_http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn_", but this is entirely configurable in administration pages.
 
 Default mapping between claim type and user/role properties is the following:
@@ -57,7 +57,7 @@ Run Update-SPSolution cmdlet to start a timer job that that will deploy the upda
 Then run iisreset on each server. This is mandatory to ensure that all w3wp processes, including SecurityTokenServiceApplicationPool, get restarted (this one is not restarted by solution update process).
 
 # How to remove AzureCP
-For an unknown reason, randomly SharePoint 2013 doesn’t uninstall correctly the solution because it removes assembly from the GAC before calling the feature receiver... When this happens, the claims provider is not removed and that causes issues when you re-install it.
+For an unknown reason, randomly SharePoint 2013 doesn’t uninstall correctly the solution because it removes assembly from the GAC before calling the feature receiver... When this happens, the claims provider is not removed and that causes issues when you re-install it.  
 To uninstall safely, deactivate the farm feature before retracting the solution:
 
 	Disable-SPFeature -identity "AzureCP"
