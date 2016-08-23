@@ -48,8 +48,8 @@ Finally, AzureCP must be registered as an application in Azure Active Directory 
 Once the app is created in Azure AD, information can be entered in Central Administration > Security > AzureCP Glogal configuration > "New Azure tenant" section.
 
 ## Proxy configuration
-AzureCP makes HTTP requests to Azure under the process of the site (for people picker requests) and the SharePoint STS (for augmentation), but there are also requests made by lsass.exe to validate CRL and certificate chain of certificates returned by Azure.
-If SharePoint servers need to connect through a HTTP proxy, additional configuration is required to configure it.
+AzureCP makes HTTP requests to Azure under the process of the site (for people picker requests) and the SharePoint STS (for augmentation), but there are also requests made by lsass.exe to validate CRL and certificate chain of certificates returned by Azure.<br>
+If SharePoint servers need to connect through a HTTP proxy, additional configuration is required to configure it:
 ### For AzureCP to be able to connect to Azure
 Edit web.config of the SharePoint site and add proxy configuration as described in [this msdn article](https://msdn.microsoft.com/en-us/library/kd3cf2ex.aspx):
 ```xml
